@@ -27,7 +27,9 @@
 const PACK_URLS = {
 
   // ── Embedded calendar (shows inside the page)
-  CALENDAR_EMBED_URL: "https://calendar.google.com/calendar/embed?src=p914cubmaster@gmail.com&ctz=America%2FLos_Angeles&showTitle=0&showNav=1&showDate=1&showPrint=0&showTabs=0&showCalendars=0&mode=MONTH",
+  //CALENDAR_EMBED_URL: "https://calendar.google.com/calendar/embed?src=p914cubmaster@gmail.com&ctz=America%2FLos_Angeles&showTitle=0&showNav=1&showDate=1&showPrint=0&showTabs=0&showCalendars=0&mode=MONTH",
+  CALENDAR_EMBED_URL: "https://calendar.google.com/calendar/embed?src=p914cubmaster@gmail.com&ctz=America%2FLos_Angeles&showTitle=0&showNav=1&showDate=1&showPrint=0&showTabs=1&showCalendars=0&mode=AGENDA",
+
 
   // ── Full calendar link (opens Google Calendar in new tab)
   CALENDAR_LINK: "https://calendar.google.com/calendar/r?cid=p914cubmaster@gmail.com@group.calendar.google.com",
