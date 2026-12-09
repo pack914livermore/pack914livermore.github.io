@@ -2,13 +2,17 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8"/>
-  <title>Cub Scout Pack 914 (Mighty 914) | Cub Scouts in Livermore, CA</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <!-- Primary SEO -->
+  <title>Cub Scout Pack 914 (Mighty 914) | Cub Scouts in Livermore, CA</title>
   <meta name="description" content="Join Cub Scout Pack 914, the Mighty 914, in Livermore, CA. Scouting America for boys and girls in grades K–5: camping, Pinewood Derby, hiking and service.">
   <meta name="author" content="Cub Scout Pack 914">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://mighty914.org/">
   <meta name="google-site-verification" content="GWiChKtZcFECPDUslaSn3JQwaEkbgw7S9c4kCKSNlrQ" />
   <link rel="icon" href="https://mighty914.org/914logo.jpeg" type="image/jpeg"/>
+  <link rel="apple-touch-icon" href="https://mighty914.org/914logo.jpeg"/>
 
   <!-- Facebook & Open Graph (For Social Media Sharing) -->
   <meta property="og:type" content="website">
@@ -18,17 +22,64 @@
   <meta property="og:description" content="Join the Mighty 914! Cub Scout Pack 914 serves boys and girls in Kindergarten through 5th grade in Livermore.">
   <meta property="og:image" content="https://mighty914.org/914logo.jpeg">
   <meta property="og:image:alt" content="Cub Scout Pack 914 Livermore logo">
-    
+
   <!-- Twitter Card Tags -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Cub Scout Pack 914 | Livermore, CA">
-  <meta name="twitter:description" content="Mighty 914! Cub Scout Pack 914 Family-friendly outdoor adventures, camping, and community service in Livermore.">
+  <meta name="twitter:description" content="Join us for family-friendly outdoor adventures, camping, and community service in Livermore.">
   <meta name="twitter:image" content="https://mighty914.org/914logo.jpeg">
-  
+
+  <!-- Structured data: lets Google connect the "Mighty 914" name, logo and social profiles -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://mighty914.org/#website",
+        "url": "https://mighty914.org/",
+        "name": "Mighty 914",
+        "alternateName": ["Cub Scout Pack 914", "Pack 914 Livermore"]
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://mighty914.org/#org",
+        "name": "Cub Scout Pack 914",
+        "alternateName": "Mighty 914",
+        "url": "https://mighty914.org/",
+        "logo": "https://mighty914.org/914logo.jpeg",
+        "description": "Cub Scout pack serving boys and girls in grades K–5 in Livermore, California. Pack meetings are held the 3rd Thursday of every month at 6 PM.",
+        "areaServed": { "@type": "City", "name": "Livermore" },
+        "location": {
+          "@type": "Place",
+          "name": "Veterans Memorial Building",
+          "address": { "@type": "PostalAddress", "addressLocality": "Livermore", "addressRegion": "CA", "addressCountry": "US" }
+        },
+        "parentOrganization": { "@type": "Organization", "name": "Scouting America – Golden Gate Area Council" },
+        "sameAs": [
+          "https://www.facebook.com/people/Pack914cubscouts/61573666896954/",
+          "https://www.instagram.com/cub_scout_pack_914/",
+          "https://nextdoor.com/pages/cub-scout-pack-914-livermore-ca/"
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <!-- Fonts: connect early (style.css still imports them; see notes) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Merriweather:wght@400;700&display=swap">
+
   <link rel="stylesheet" href="assets/css/style.css"/>
-  <script src="urls/config.js"></script>
-  <script src="assets/js/main.js"></script>
-  <script src="assets/js/getEvents.js"></script>
+
+  <!-- If JavaScript is off or blocked, don't leave .fade-in content invisible -->
+  <noscript><style>.fade-in{opacity:1 !important;transform:none !important;}</style></noscript>
+
+  <!-- defer = no render blocking; order is preserved and DOMContentLoaded still fires after they run -->
+  <script defer src="urls/config.js"></script>
+  <script defer src="assets/js/main.js"></script>
+  <script defer src="assets/js/getEvents.js"></script>
   <style>
     /* ── Index-only styles ────────────────────────── */
     body { padding-top: var(--nav-h); }
@@ -56,12 +107,11 @@
     }
 
     /* left side */
-    .hero-left {}
     .hero-left {
       position: relative;
       overflow: hidden; /* Keeps the giant emoji inside the box boundaries */
       /*background-color: rgba(173, 216, 230, 0.2); /* Light blue transparent background */
-      z-: 1; /* Sets a base layer stacking context */
+      isolation: isolate; /* own stacking context so the watermark sits behind the text */
     }
     .hero-left::before {
       content: "⚜";
@@ -78,7 +128,7 @@
       opacity: 0.15; 
       
       /* Pushes the emoji behind the text and buttons */
-      z-: -1; 
+      z-index: -1;
       
       /* Prevents user from accidentally selecting the emoji like text */
       user-select: none;
@@ -101,13 +151,12 @@
       padding:5px 14px; font-size:.76rem; font-weight:800;
       letter-spacing:.1em; text-transform:uppercase; margin-bottom:20px;
     }
-    .hero-tagline { font-family:var(--font-display); font-size:1.2rem; color:var(--navy); margin-bottom:6px; }
     .hero-title { font-family:var(--font-display); font-size:clamp(2rem,4vw,3rem); color:var(--navy); line-height:1.15; margin-bottom:16px; }
     .hero-title .highlight { color:var(--gold); display:block; }
     .hero-desc  { font-size:1rem; color:var(--gray-500); margin-bottom:28px; max-width:420px; }
     .hero-actions { display:flex; gap:12px; flex-wrap:wrap; margin-bottom:36px; }
     .hero-stats { display:flex; gap:28px; }
-    .stat-num   { font-family:var(--font-display); font-size:1.8rem; font-weight:700;   ; line-height:1; }
+    .stat-num   { font-family:var(--font-display); font-size:1.8rem; font-weight:700; line-height:1; }
     .stat-label { font-size:.72rem; font-weight:700; color:var(--gray-500); text-transform:uppercase; letter-spacing:.06em; }
 
     /* right side — upcoming events */
@@ -116,9 +165,6 @@
       font-size:.7rem; font-weight:800; letter-spacing:.14em;
       text-transform:uppercase; color:var(--gold); margin-bottom:4px;
     }
-    .hero-events .event-mini { padding:12px 14px; }
-    .hero-events .event-mini-date { padding:6px 8px; min-width:44px; }
-    .hero-events .event-mini-date .day { font-size:1.15rem; }
     .hero-events-footer { margin-top:6px; }
 
     /* ABOUT STRIP */
@@ -223,7 +269,7 @@
     .social-label{
       font-size:.95rem;
       font-weight:600;
-      color:var(--gray-600);
+      color:var(--gray-700);
     }
     .hero-social a{
       width:40px;
@@ -249,19 +295,30 @@
       width:20px;
       height:20px;
     }
+
+    /* Hero heading (now a real H1) */
+    .hero-tagline { font-family:var(--font-display); font-size:1.2rem; color:var(--navy); margin-bottom:6px; }
+    .hero-title .hero-sub { display:block; font-size:.5em; font-weight:700; color:var(--navy); margin-top:8px; }
+
+    /* FAQ */
+    #faq { padding:56px 24px; }
+    .faq-list { display:grid; gap:12px; max-width:820px; }
+    .faq-item { background:var(--white); border:1px solid var(--gray-200); border-radius:var(--radius-md); padding:0 18px; }
+    .faq-item summary { cursor:pointer; padding:16px 0; font-weight:800; color:var(--navy); font-size:.98rem; }
+    .faq-item p { color:var(--gray-700); padding:0 0 16px; margin:0; font-size:.92rem; }
   </style>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 <body>
 
 <a class="skip-link" href="#main">Skip to main content</a>
-<div class="announcement" role="alert"></div>
+<div class="announcement" role="status" aria-live="polite"></div>
 
 <!-- NAV -->
 <nav id="navbar" role="navigation" aria-label="Main navigation">
   <div class="nav-inner">
     <a href="/" class="nav-logo" aria-label="Pack 914 Home">
-      <img src="images/logo.jpg" alt="Pack 914 logo" onerror="this.style.display='none'">
+      <img src="images/logo.jpg" alt="Cub Scout Pack 914 logo" onerror="this.style.display='none'">
       <span class="nav-logo-text">
         <span class="pack">Cub Scouts</span><br>
         <span class="name">Pack 914</span>
@@ -292,9 +349,9 @@
         <!-- LEFT: Pack intro -->
         <div class="hero-left fade-in">
           <div class="hero-badge">⚜ Livermore, California</div>
-            <p class="hero-tagline">Adventure Starts Here</p>
-            <h1 class="hero-title"><span class="highlight">Mighty Pack 914</span></h1>
-          <p class="hero-desc">Empowering Livermore youth from Kindergarten through 5th grade with character, citizenship, and outdoor adventure.</p>
+          <p class="hero-tagline">Adventure Starts Here</p>
+          <h1 class="hero-title"><span class="highlight">Cub Scout Pack 914</span><span class="hero-sub">Cub Scouts in Livermore, CA</span></h1>
+          <p class="hero-desc">The Mighty 914 empowers Livermore youth from Kindergarten through 5th grade with character, citizenship, and outdoor adventure.</p>
           <div class="hero-actions">
             <a href="contact.html" class="btn btn-primary">Join Pack 914 ⚜</a>
             <a href="events.html"  class="btn btn-secondary">Upcoming Events</a>
@@ -308,18 +365,15 @@
           <!-- Social Media -->
           <div class="hero-social">
             <span class="social-label">Follow us on</span>
-            <a href="https://www.facebook.com/people/Pack914cubscouts/61573666896954/" target="_blank" aria-label="Facebook" title="Follow Pack 914 on Facebook">
+            <a href="https://www.facebook.com/people/Pack914cubscouts/61573666896954/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
               <i class="fab fa-facebook-f"></i>
             </a>
-            <a href="https://www.instagram.com/cub_scout_pack_914/" target="_blank" aria-label="Instagram" title="Follow Pack 914 on Instagram">
+            <a href="https://www.instagram.com/cub_scout_pack_914/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
               <i class="fab fa-instagram"></i>
             </a>
-            <a href="https://nextdoor.com/pages/cub-scout-pack-914-livermore-ca/" target="_blank" aria-label="Nextdoor" title="Connect with Pack 914 on Nextdoor">
-              <img src="images/nextdoor-icon.jpeg" alt="Nextdoor" class="social-icon-img">
+            <a href="https://nextdoor.com/pages/cub-scout-pack-914-livermore-ca/" target="_blank" rel="noopener noreferrer" aria-label="Nextdoor">
+              <img src="images/nextdoor-icon.jpeg" alt="Nextdoor" class="social-icon-img" width="20" height="20">
             </a>
-            <a href="https://beascout.scouting.org/units/4ba44eb1-627e-4a42-97ae-2b34f2e5962e" target="_blank" aria-label="Scouting.org" title="Register with Pack 914 on BeAScout.org">
-              <img src="images/BSA_Logo.webp" alt="Scouting.org" class="social-icon-img">
-            </a>            
           </div>
         </div>
 
@@ -333,6 +387,7 @@
             <div id="home-event-cards">
               <!-- Rendered by JS from data/events.js -->
               <div style="color:var(--gray-500);font-size:.85rem;padding:12px 0;">Loading events…</div>
+              <noscript><p style="font-size:.9rem;">Pack meetings are held the 3rd Thursday of every month at 6 PM. See all upcoming activities on our <a href="events.html">Events page</a>.</p></noscript>
             </div>
             <div class="hero-events-footer">
               <a href="events.html" class="btn btn-secondary btn-sm" style="width:100%;justify-content:center;">View All Events →</a>
@@ -392,8 +447,8 @@
 
       </div>
           <div class="fact-grid">
-            <div class="fact-card"><div class="icon">📍</div><h4>Location</h4><p>Livermore, CA — Twin Valley District</p></div>
-            <div class="fact-card"><div class="icon">📅</div><h4>Meetings</h4><p>Monthly Pack + Den meetings</p></div>
+            <div class="fact-card"><div class="icon">📍</div><h4>Location</h4><p>Livermore, CA — families from all Livermore elementary schools · Twin Valley District</p></div>
+            <div class="fact-card"><div class="icon">📅</div><h4>Meetings</h4><p>Pack meeting: 3rd Thursday of every month, 6 PM · Veterans Memorial Building, Livermore (plus Den meetings)</p></div>
             <div class="fact-card"><div class="icon">⚜</div><h4>Chartered By</h4><p>American Legion Post 47 of Livermore</p></div>
             <div class="fact-card"><div class="icon">👨‍👩‍👧‍👦</div><h4>Family-Led</h4><p>Volunteer parent leaders</p></div>
           </div>
@@ -445,12 +500,49 @@
         <a class="res-card" href="https://beascout.scouting.org/" target="_blank" rel="noopener">
           <span class="icon">🔍</span><div><h4>BeAScout</h4><p>Find a pack or unit near you</p></div>
         </a>
-        <a class="res-card" href="calendar.html" target="_blank" rel="noopener">
+        <a class="res-card" href="calendar.html">
           <span class="icon">📅</span><div><h4>Pack Calendar</h4><p>Stay up-to-date on all Pack 914 events</p></div>
         </a>
-        <a class="res-card" href="resources.html" target="_blank" rel="noopener">
+        <a class="res-card" href="resources.html">
           <span class="icon">📚</span><div><h4>Scout Resources</h4><p>Handbooks, forms, badge guides & more</p></div>
         </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════ FAQ ════════════════════ -->
+  <section id="faq" aria-label="Frequently asked questions">
+    <div class="section-inner">
+      <div class="fade-in">
+        <span class="section-label">Good to Know</span>
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="faq-list fade-in" style="animation-delay:.08s">
+        <details class="faq-item">
+          <summary>When and where does Cub Scout Pack 914 meet?</summary>
+          <p>Pack 914 meets on the 3rd Thursday of every month at 6 PM at the Veterans Memorial Building in Livermore, California. Dens also hold their own meetings during the month. Check our <a href="calendar.html">calendar</a> for the latest dates.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Who can join Pack 914?</summary>
+          <p>Boys and girls in Kindergarten through 5th grade. Families from all Livermore elementary schools are welcome, and no prior Scouting experience is needed.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What is the "Mighty 914"?</summary>
+          <p>The Mighty 914 is the friendly name for Cub Scout Pack 914 of Livermore, a family-run, volunteer-led pack sponsored by American Legion Post 47 and part of Scouting America's Twin Valley District, Golden Gate Area Council.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How much does Cub Scouting cost?</summary>
+          <p>Costs include the national membership fee, the council program fee, and the Pack 914 annual fee. Many families reduce their costs through our popcorn fundraiser. See current amounts on our <a href="about.html">About page</a>.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How do I sign up?</summary>
+          <p>Register online at <a href="https://my.scouting.org/online-registration/4ba44eb1-627e-4a42-97ae-2b34f2e5962e/applicant-type" target="_blank" rel="noopener">Scouting.org</a>, or <a href="contact.html">contact us first</a> with questions. Then come to a Pack meeting and meet the scouts.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Which rank does my child join?</summary>
+          <p>Rank follows grade: Lion (Kindergarten), Tiger (1st), Wolf (2nd), Bear (3rd), Webelos (4th), and Arrow of Light (5th). See the <a href="ranks.html">ranks page</a> for details.</p>
+        </details>
       </div>
     </div>
   </section>
@@ -479,7 +571,7 @@
 <!-- FOOTER -->
 <footer role="contentinfo">
   <div class="footer-inner">
-    <div><h4>⚜ Mightly 914 — Cub Scout Livermore</h4><p>Empowering Livermore youth through character, citizenship, and outdoor adventure. Chartered by the Scouting America — Golden Gate Area Council, Twin Valley District.</p></div>
+    <div><h4>⚜ Pack 914 — Livermore</h4><p>Empowering Livermore youth through character, citizenship, and outdoor adventure. Chartered by the Scouting America — Golden Gate Area Council, Twin Valley District.</p></div>
     <div><h4>Pages</h4><ul>
       <li><a href="/">Home</a></li><li><a href="events.html">Events</a></li>
       <li><a href="about.html">About</a></li><li><a href="calendar.html">Calendar</a></li>
